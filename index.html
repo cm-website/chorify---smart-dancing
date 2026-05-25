@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chorify - Smart Dancing | AI-Powered Dance Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #000040, #002040);
+            color: white;
+        }
+
+        section {
+            min-height: 100vh;
+            scroll-margin-top: 100px;
+            position: relative;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            border: 1px solid rgba(160, 192, 224, 0.3);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            color: #a0c0e0;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 0;
+            background: linear-gradient(135deg, #000040, #002040, #002060);
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 72px);
+            font-weight: 600;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff, #a0c0e0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-tagline {
+            font-size: 18px;
+            color: #a0c0e0;
+            margin-bottom: 48px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .download-btn {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(135deg, #002060, #000040);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px;
+        }
+
+        .features h2 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 60px;
+            text-align: center;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel {
+            position: relative;
+            width: 280px;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 280px;
+            height: auto;
+            max-height: 580px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            max-height: 580px;
+            object-fit: contain;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+            z-index: 10;
+            pointer-events: auto;
+        }
+
+        .carousel-slide.prev {
+            opacity: 0.6;
+            transform: translate(-130%, -50%) scale(0.8) rotateY(25deg);
+            z-index: 5;
+        }
+
+        .carousel-slide.next {
+            opacity: 0.6;
+            transform: translate(30%, -50%) scale(0.8) rotateY(-25deg);
+            z-index: 5;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(160, 192, 224, 0.2);
+            border: 1px solid rgba(160, 192, 224, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 15;
+        }
+
+        .carousel-nav:hover {
+            background: rgba(160, 192, 224, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: 10%;
+        }
+
+        .carousel-nav.next {
+            right: 10%;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 15;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(160, 192, 224, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #a0c0e0;
+            transform: scale(1.2);
+        }
+
+        /* Mission Section */
+        .mission {
+            background: linear-gradient(135deg, #000040, #002040);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .mission-content {
+            max-width: 800px;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 500;
+            line-height: 1.4;
+            color: white;
+        }
+
+        .mission-content .highlight {
+            color: #a0c0e0;
+            font-weight: 600;
+        }
+
+        /* Founder Section */
+        .founder {
+            background: linear-gradient(135deg, #002060, #000040);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .founder-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(160, 192, 224, 0.3);
+            padding: 60px 40px;
+            max-width: 600px;
+        }
+
+        .founder-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a0c0e0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 32px;
+        }
+
+        .founder-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 32px;
+            border: 4px solid #a0c0e0;
+        }
+
+        .founder-name {
+            font-size: 36px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .founder-bio {
+            font-size: 18px;
+            color: #a0c0e0;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Download CTA Section */
+        .download-cta {
+            background: linear-gradient(135deg, #000040, #002040, #002060);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .download-cta h2 {
+            font-size: clamp(48px, 8vw, 64px);
+            font-weight: 600;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff, #a0c0e0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .download-cta p {
+            font-size: 20px;
+            color: #a0c0e0;
+            margin-bottom: 48px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000000;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+        }
+
+        .footer-contact {
+            color: #a0c0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact:hover {
+            color: white;
+        }
+
+        .footer-copyright {
+            width: 100%;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .navbar-links.mobile-active {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(0, 0, 64, 0.95);
+                backdrop-filter: blur(10px);
+                border-radius: 16px;
+                margin-top: 10px;
+                padding: 20px;
+                gap: 16px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .features h2 {
+                font-size: 36px;
+            }
+
+            .carousel-slide img {
+                max-width: 240px;
+                max-height: 50vh;
+            }
+
+            .carousel-nav.prev {
+                left: 5%;
+            }
+
+            .carousel-nav.next {
+                right: 5%;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .mission-content {
+                font-size: 28px;
+            }
+
+            .founder-card {
+                padding: 40px 20px;
+            }
+
+            .founder-name {
+                font-size: 28px;
+            }
+
+            .download-cta h2 {
+                font-size: 36px;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#home" class="navbar-brand">
+            <img src="logo.png" alt="Chorify Logo" class="navbar-logo">
+            <span>Chorify</span>
+        </a>
+        <ul class="navbar-links" id="navbar-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#download">Download</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <img src="logo.png" alt="Chorify Logo" class="hero-logo animate-on-scroll">
+        <h1 class="animate-on-scroll">Chorify - Smart Dancing</h1>
+        <p class="hero-tagline animate-on-scroll">Master dance moves with AI-powered feedback and real-time motion analysis</p>
+        <div class="download-buttons animate-on-scroll">
+            <a href="https://apps.apple.com/us/app/chorify-smart-dancing/id6759578611?mt=12" target="_blank">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store" class="download-btn">
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2 class="animate-on-scroll">SEE IT IN ACTION</h2>
+        <div class="carousel-container">
+            <div class="carousel">
+                <div class="carousel-slide active">
+                    <img src="appSS/screenshot1.png" alt="Chorify Screenshot 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="appSS/screenshot2.png" alt="Chorify Screenshot 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="appSS/screenshot3.png" alt="Chorify Screenshot 3">
+                </div>
+                <div class="carousel-slide">
+                    <img src="appSS/screenshot4.png" alt="Chorify Screenshot 4">
+                </div>
+            </div>
+            <div class="carousel-nav prev" onclick="prevSlide()">‹</div>
+            <div class="carousel-nav next" onclick="nextSlide()">›</div>
+            <div class="carousel-dots">
+                <div class="dot active" onclick="goToSlide(0)"></div>
+                <div class="dot" onclick="goToSlide(1)"></div>
+                <div class="dot" onclick="goToSlide(2)"></div>
+                <div class="dot" onclick="goToSlide(3)"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="about" class="mission">
+        <div class="mission-content animate-on-scroll">
+            Making <span class="highlight">professional dance training</span> accessible to everyone through the power of <span class="highlight">artificial intelligence</span> and innovative motion analysis.
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="founder">
+        <div class="founder-card animate-on-scroll">
+            <div class="founder-title">MEET THE FOUNDER</div>
+            <img src="logo.png" alt="Chenxi Huang" class="founder-image">
+            <h3 class="founder-name">Chenxi Huang</h3>
+            <p class="founder-bio">A passionate student entrepreneur dedicated to revolutionizing dance education through technology. Driven by the belief that everyone deserves access to quality dance instruction, regardless of location or resources.</p>
+        </div>
+    </section>
+
+    <!-- Download CTA Section -->
+    <section id="download" class="download-cta">
+        <h2 class="animate-on-scroll">Ready to Get Started?</h2>
+        <p class="animate-on-scroll">Download Chorify today and transform your dance journey with AI-powered learning</p>
+        <div class="download-buttons animate-on-scroll">
+            <a href="https://apps.apple.com/us/app/chorify-smart-dancing/id6759578611?mt=12" target="_blank">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store" class="download-btn">
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#home" class="footer-brand">
+            <img src="logo.png" alt="Chorify Logo" class="footer-logo">
+            <span>Chorify - Smart Dancing</span>
+        </a>
+        <a href="mailto:hello@codingmind.com" class="footer-contact">hello@codingmind.com</a>
+        <div class="footer-copyright">
+            © 2026 Chorify - Smart Dancing. Created by Chenxi Huang.
+        </div>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next');
+
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index === (currentSlide - 1 + totalSlides) % totalSlides) {
+                    slide.classList.add('prev');
+                } else if (index === (currentSlide + 1) % totalSlides) {
+                    slide.classList.add('next');
+                }
+            });
+            updateDots();
+        }
+
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Auto-play
+        let autoPlay = setInterval(nextSlide, 4000);
+
+        // Pause on hover
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => clearInterval(autoPlay));
+        carouselContainer.addEventListener('mouseleave', () => {
+            autoPlay = setInterval(nextSlide, 4000);
+        });
+
+        // Initialize carousel
+        updateCarousel();
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navbarLinks = document.getElementById('navbar-links');
+
+        hamburger.addEventListener('click', () => {
+            navbarLinks.classList.toggle('mobile-active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    navbarLinks.classList.remove('mobile-active');
+                }
+            });
+        });
+
+        // Update active navigation link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.navbar-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
